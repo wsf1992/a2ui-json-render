@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx shadcn@latest init --yes)",
+      "Bash(printf '\\\\n\\\\n\\\\n\\\\n')",
+      "Bash(pnpm add:*)",
+      "Bash(pnpm run:*)",
+      "Skill(claude-api)",
+      "Skill(claude-api:*)",
+      "Bash(ls /Users/wangshaofeng/rxhui/my-app-json-render/.env*)",
+      "Bash(find /Users/wangshaofeng/rxhui/my-app-json-render/app/api -name *.ts -o -name *.tsx)",
+      "Bash(node -e \"const c = require\\(''''./app/lib/catalog.ts''''\\); console.log\\(Object.keys\\(c.catalog\\)\\)\")"
+    ]
+  }
+}
