@@ -13,3 +13,4 @@ export { Table } from "./Table";
 export { TextInput } from "./TextInput";
 export { Pagination } from "./Pagination";
 export { Select } from "./Select";
+export { PocketBaseManager } from "./PocketBaseManager";

@@ -23,7 +23,8 @@ const SUGGESTED_QUESTIONS = [
   "帮我写一个 TypeScript 的快速排序算法",
   "什么是 React Server Components？",
   "如何优化 Next.js 应用的性能？",
-  "管理 PocketBase 数据,列表预填充100条数据"
+  "管理 PocketBase 数据,列表预填充100条数据",
+  "打开 PocketBase 数据管理器"
 ];
 
 export default function AgentChat() {

@@ -4,6 +4,7 @@ import { useState, useRef } from "react";
 import { Renderer, JSONUIProvider } from "@json-render/react";
 import { registry } from "../lib/registry";
 import { catalog } from "../lib/catalog";
+import { PocketBaseManager } from "../lib/components";
 import type { Spec } from "@json-render/react";
 import Link from "next/link";
 
@@ -244,6 +245,8 @@ const componentDemos: {
 ];
 
 const componentNames = catalog.componentNames;
+const extraComponents = ["PocketBaseManager"];
+const allComponentNames = [...componentDemos.map((d) => d.name), ...extraComponents];
 
 // ── Prompt builder ──────────────────────────────────────────────────────────
 
@@ -389,9 +392,9 @@ function PromptModal({ onClose }: { onClose: () => void }) {
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 export default function ShowcasePage() {
-  const [active, setActive] = useState(componentDemos[0].name);
+  const [active, setActive] = useState(allComponentNames[0]);
   const [showPrompt, setShowPrompt] = useState(false);
-  const demo = componentDemos.find((d) => d.name === active) ?? componentDemos[0];
+  const demo = componentDemos.find((d) => d.name === active);
 
   return (
     <div className="flex flex-col h-screen bg-gray-50 font-sans">
@@ -433,18 +436,18 @@ export default function ShowcasePage() {
             </p>
           </div>
           <nav className="px-3 pb-4 flex flex-col gap-0.5">
-            {componentDemos.map((d) => (
+            {allComponentNames.map((name) => (
               <button
-                key={d.name}
-                onClick={() => setActive(d.name)}
+                key={name}
+                onClick={() => setActive(name)}
                 className={[
                   "w-full text-left px-3 py-2 rounded-lg text-sm transition-colors",
-                  d.name === active
+                  name === active
                     ? "bg-indigo-50 text-indigo-700 font-medium"
                     : "text-gray-600 hover:bg-gray-50 hover:text-gray-900",
                 ].join(" ")}
               >
-                {d.name}
+                {name}
               </button>
             ))}
           </nav>
@@ -453,42 +456,71 @@ export default function ShowcasePage() {
         {/* Right detail panel */}
         <main className="flex-1 overflow-y-auto">
           <div className="max-w-4xl mx-auto px-8 py-8">
-            {/* Component title */}
-            <div className="mb-6">
-              <div className="flex items-center gap-3 mb-1">
-                <h1 className="text-xl font-bold text-gray-900">{demo.name}</h1>
-                <code className="text-xs bg-gray-100 text-gray-500 px-2 py-0.5 rounded font-mono">
-                  type: &quot;{demo.name}&quot;
-                </code>
-              </div>
-              <p className="text-sm text-gray-500">{demo.description}</p>
-            </div>
+            {active === "PocketBaseManager" && (
+              <>
+                {/* Component title */}
+                <div className="mb-6">
+                  <div className="flex items-center gap-3 mb-1">
+                    <h1 className="text-xl font-bold text-gray-900">PocketBaseManager</h1>
+                    <span className="text-xs bg-gray-100 text-gray-500 px-2 py-0.5 rounded font-mono">
+                      composite React component
+                    </span>
+                  </div>
+                  <p className="text-sm text-gray-500">
+                    使用 json-render + PocketBase 的完整数据管理页面，展示列表、搜索、分页，以及新建/编辑记录。
+                  </p>
+                </div>
 
-            {/* Preview */}
-            <section className="mb-6">
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Preview</p>
-              <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-                <JSONUIProvider registry={registry}>
-                  <Renderer spec={demo.spec} registry={registry} />
-                </JSONUIProvider>
-              </div>
-            </section>
+                {/* Preview */}
+                <section className="mb-6">
+                  <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Preview</p>
+                  <div className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+                    <PocketBaseManager />
+                  </div>
+                </section>
+              </>
+            )}
 
-            {/* Example props */}
-            <section className="mb-6">
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Example Props</p>
-              <pre className="text-xs font-mono bg-gray-900 text-gray-100 rounded-xl p-5 overflow-auto leading-relaxed">
-                {JSON.stringify(demo.props, null, 2)}
-              </pre>
-            </section>
+            {active !== "PocketBaseManager" && demo && (
+              <>
+                {/* Component title */}
+                <div className="mb-6">
+                  <div className="flex items-center gap-3 mb-1">
+                    <h1 className="text-xl font-bold text-gray-900">{demo.name}</h1>
+                    <code className="text-xs bg-gray-100 text-gray-500 px-2 py-0.5 rounded font-mono">
+                      type: &quot;{demo.name}&quot;
+                    </code>
+                  </div>
+                  <p className="text-sm text-gray-500">{demo.description}</p>
+                </div>
 
-            {/* JSON Spec */}
-            <section>
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">JSON Spec</p>
-              <pre className="text-xs font-mono bg-gray-900 text-gray-100 rounded-xl p-5 overflow-auto leading-relaxed max-h-96">
-                {JSON.stringify(demo.spec, null, 2)}
-              </pre>
-            </section>
+                {/* Preview */}
+                <section className="mb-6">
+                  <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Preview</p>
+                  <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+                    <JSONUIProvider registry={registry}>
+                      <Renderer spec={demo.spec} registry={registry} />
+                    </JSONUIProvider>
+                  </div>
+                </section>
+
+                {/* Example props */}
+                <section className="mb-6">
+                  <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Example Props</p>
+                  <pre className="text-xs font-mono bg-gray-900 text-gray-100 rounded-xl p-5 overflow-auto leading-relaxed">
+                    {JSON.stringify(demo.props, null, 2)}
+                  </pre>
+                </section>
+
+                {/* JSON Spec */}
+                <section>
+                  <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">JSON Spec</p>
+                  <pre className="text-xs font-mono bg-gray-900 text-gray-100 rounded-xl p-5 overflow-auto leading-relaxed max-h-96">
+                    {JSON.stringify(demo.spec, null, 2)}
+                  </pre>
+                </section>
+              </>
+            )}
           </div>
         </main>
       </div>

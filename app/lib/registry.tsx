@@ -29,7 +29,7 @@ import {
   pbDeleteAction,
 } from "./actions";
 
-export const { registry } = defineRegistry(catalog, {
+export const { registry, handlers: actionHandlersFactory } = defineRegistry(catalog, {
   components: {
     Stack: ({ props, children }) => <Stack props={props}>{children}</Stack>,
     Card: ({ props, children }) => <Card props={props}>{children}</Card>,

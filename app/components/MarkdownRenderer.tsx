@@ -7,6 +7,7 @@ import { Renderer, JSONUIProvider } from "@json-render/react";
 import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { registry } from "../lib/registry";
+import { PocketBaseManager } from "../lib/components";
 
 // Unique tag used as placeholder for incomplete/loading json-render blocks
 const LOADING_TAG = "__json-render-loading__";
@@ -17,24 +18,26 @@ const LOADING_PLACEHOLDER = `\n\n\`\`\`${LOADING_TAG}\n\n\`\`\`\n\n`;
  * loading placeholder so react-markdown never sees partial JSON as plain text.
  */
 function processContent(content: string): string {
-  const OPEN = "```json-render";
+  const blockTypes = ["```json-render", "```pocketbase-manager"];
   const CLOSE = "\n```";
-  let pos = 0;
+  let result = content;
 
-  while (true) {
-    const openIdx = content.indexOf(OPEN, pos);
-    if (openIdx === -1) break;
+  for (const OPEN of blockTypes) {
+    let pos = 0;
+    while (true) {
+      const openIdx = result.indexOf(OPEN, pos);
+      if (openIdx === -1) break;
 
-    const closeIdx = content.indexOf(CLOSE, openIdx + OPEN.length);
-    if (closeIdx === -1) {
-      // Unclosed block — truncate here and show loading
-      return content.slice(0, openIdx) + LOADING_PLACEHOLDER;
+      const closeIdx = result.indexOf(CLOSE, openIdx + OPEN.length);
+      if (closeIdx === -1) {
+        return result.slice(0, openIdx) + LOADING_PLACEHOLDER;
+      }
+
+      pos = closeIdx + CLOSE.length;
     }
-
-    pos = closeIdx + CLOSE.length;
   }
 
-  return content;
+  return result;
 }
 
 function JsonRenderLoading() {
@@ -165,6 +168,14 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
 
           if (className === "language-json-render") {
             return <JsonRenderBlock>{(codeChild?.props as { children?: React.ReactNode } | undefined)?.children}</JsonRenderBlock>;
+          }
+
+          if (className === "language-pocketbase-manager") {
+            return (
+              <div className="my-2 rounded-xl border border-border overflow-hidden">
+                <PocketBaseManager />
+              </div>
+            );
           }
 
           return (

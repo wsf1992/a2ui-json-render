@@ -59,7 +59,22 @@ export async function POST(req: Request) {
 - { "$template": "Hello \${/name}" } 字符串模板插值
 
 在适合展示数据、指标、进度、用户信息等结构化内容时，请使用 json-render 块。
-当用户需要查询或管理 PocketBase 数据时，使用 Table + Pagination + pb_list 等 action 构建数据管理界面。`,
+当用户需要查询或管理 PocketBase 数据时，使用 Table + Pagination + pb_list 等 action 构建数据管理界面。
+
+## PocketBase 数据管理器
+
+当用户希望使用完整的 PocketBase 数据管理界面（包含 collection 选择、搜索、分页、新建/编辑记录等完整功能）时，使用 \`\`\`pocketbase-manager 代码块来嵌入完整的数据管理组件：
+
+\`\`\`pocketbase-manager
+\`\`\`
+
+这会渲染一个完整的 PocketBase Data Manager，自动连接 PocketBase 服务，支持：
+- 自动发现并切换 collections
+- 搜索、分页浏览记录
+- 新建和编辑记录
+- 动态列展示
+
+当用户明确要求"管理 PocketBase 数据"、"打开数据管理器"、"PocketBase 管理界面"等类似请求时，请使用此代码块。`,
           messages,
         });
 
