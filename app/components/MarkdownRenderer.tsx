@@ -164,7 +164,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
           }
 
           if (className === "language-json-render") {
-            return <JsonRenderBlock>{codeChild?.props.children}</JsonRenderBlock>;
+            return <JsonRenderBlock>{(codeChild?.props as { children?: React.ReactNode } | undefined)?.children}</JsonRenderBlock>;
           }
 
           return (

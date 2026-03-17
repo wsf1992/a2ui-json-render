@@ -41,8 +41,25 @@ export async function POST(req: Request) {
 - Divider: label
 - Avatar: name(必填), role, initials, color(blue/green/purple/orange/pink)
 - ProgressBar: label(必填), value(0-100), color(blue/green/yellow/red/purple)
+- Table: columns(数组[{key,label,width?}]), items(数据数组,用$state绑定), loading(bool), emptyText, showActions(bool)
+- TextInput: value(用$bindState双向绑定), placeholder, label, type(text/password/email/number/search), disabled
+- Pagination: page, totalPages, totalItems (均用$state绑定)
+- Select: value(用$bindState双向绑定), options(数组[{label,value}]), placeholder, label, disabled
 
-在适合展示数据、指标、进度、用户信息等结构化内容时，请使用 json-render 块。`,
+可用的 PocketBase 数据操作 Action（通过 on 事件绑定触发）：
+- pb_list: 查询列表 params: { collection(必填), page, perPage, sort, filter, expand, statePath(默认"/data") }
+- pb_view: 查看详情 params: { collection(必填), id(必填), expand, statePath(默认"/record") }
+- pb_create: 创建记录 params: { collection(必填), data(对象), refreshList, listStatePath }
+- pb_update: 更新记录 params: { collection(必填), id(必填), data(对象), refreshList, listStatePath }
+- pb_delete: 删除记录 params: { collection(必填), id(必填), refreshList, listStatePath }
+
+动态表达式：
+- { "$state": "/path" } 从状态读取值
+- { "$bindState": "/path" } 双向绑定状态
+- { "$template": "Hello \${/name}" } 字符串模板插值
+
+在适合展示数据、指标、进度、用户信息等结构化内容时，请使用 json-render 块。
+当用户需要查询或管理 PocketBase 数据时，使用 Table + Pagination + pb_list 等 action 构建数据管理界面。`,
           messages,
         });
 
